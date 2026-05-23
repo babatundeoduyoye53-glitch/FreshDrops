@@ -1,0 +1,409 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#0a4a35"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pricing — FreshDrop Lagos</title>
+<meta name="description" content="Transparent laundry pricing in Lagos. No hidden fees. See all FreshDrop prices for wash & fold, dry cleaning, ironing, bedding and more.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FreshDrop">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freshdrop.ng/pricing.html">
+<meta property="og:title" content="Laundry Pricing in Lagos — FreshDrop">
+<meta property="og:description" content="Transparent laundry pricing with no hidden fees. Wash & fold from ₦800/kg. Dry cleaning from ₦2,500. Use our price estimator to calculate your order.">
+<meta property="og:image" content="https://freshdrop.ng/og-image.png">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="FreshDrop">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Laundry Pricing in Lagos — FreshDrop">
+<meta name="twitter:description" content="Transparent laundry pricing with no hidden fees. Wash & fold from ₦800/kg.">
+<meta name="twitter:image" content="https://freshdrop.ng/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── PRICING TABS ── */
+.pricing-sec { padding: 80px 48px; background: var(--cream); }
+.tabs-wrap { margin-bottom: 48px; }
+.tabs { display: flex; gap: 4px; background: var(--off-white); padding: 5px; border-radius: 100px; width: fit-content; flex-wrap: wrap; }
+.tab-btn { font-size: 14px; font-weight: 600; font-family: var(--font-b); color: var(--text-muted); background: none; border: none; padding: 9px 20px; border-radius: 100px; cursor: pointer; transition: all .2s; }
+.tab-btn.active { background: var(--cream); color: var(--green-dark); box-shadow: 0 2px 12px rgba(10,74,53,.1); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeUp .4s ease both; }
+
+/* Price table */
+.price-table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+.price-table thead th { text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); background: var(--off-white); }
+.price-table thead th:first-child { border-radius: var(--rs) 0 0 var(--rs); }
+.price-table thead th:last-child { border-radius: 0 var(--rs) var(--rs) 0; }
+.price-table tbody tr { border-bottom: 1px solid rgba(29,158,117,.07); transition: background .15s; }
+.price-table tbody tr:last-child { border-bottom: none; }
+.price-table tbody tr:hover { background: var(--green-mist); }
+.price-table td { padding: 14px 16px; font-size: 14px; color: var(--text-mid); vertical-align: middle; }
+.price-table td:first-child { font-weight: 600; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+.price-table td .item-icon { font-size: 20px; }
+.price-tag { display: inline-block; background: var(--green-mist); color: var(--green-dark); font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 100px; }
+.note-badge { display: inline-block; background: rgba(232,164,53,.12); color: #a06d15; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 100px; margin-left: 8px; }
+
+/* ── ESTIMATOR ── */
+.estimator-sec { padding: 80px 48px; background: var(--off-white); }
+.estimator-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 48px; }
+.estimator-form { background: var(--cream); border: 1px solid rgba(29,158,117,.12); border-radius: 24px; padding: 32px; }
+.estimator-form h3 { font-family: var(--font-d); font-size: 22px; font-weight: 700; color: var(--text-dark); margin-bottom: 24px; letter-spacing: -.5px; }
+.est-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid rgba(29,158,117,.08); gap: 12px; }
+.est-row:last-of-type { border-bottom: none; }
+.est-label { font-size: 14px; font-weight: 500; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+.est-icon { font-size: 18px; }
+.est-controls { display: flex; align-items: center; gap: 10px; }
+.est-btn { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid rgba(29,158,117,.25); background: none; cursor: pointer; font-size: 18px; font-weight: 300; color: var(--green-main); display: flex; align-items: center; justify-content: center; transition: all .2s; line-height: 1; }
+.est-btn:hover { background: var(--green-mist); border-color: var(--green-main); }
+.est-val { width: 36px; text-align: center; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+
+.estimator-result { background: var(--green-dark); border-radius: 24px; padding: 32px; position: sticky; top: 90px; }
+.result-title { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgba(200,240,224,.5); margin-bottom: 24px; }
+.result-breakdown { display: flex; flex-direction: column; gap: 0; margin-bottom: 20px; }
+.result-line { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 14px; color: rgba(200,240,224,.7); }
+.result-line:last-child { border-bottom: none; }
+.result-line span:last-child { font-weight: 600; color: var(--green-light); }
+.result-line.total { font-size: 15px; font-weight: 700; color: var(--green-pale); margin-top: 4px; }
+.result-line.total span:last-child { font-family: var(--font-d); font-size: 28px; color: #fff; }
+.result-delivery { background: rgba(37,211,102,.1); border: 1px solid rgba(37,211,102,.2); border-radius: var(--rs); padding: 12px 16px; font-size: 13px; color: rgba(200,240,224,.7); margin-bottom: 20px; }
+.result-delivery strong { color: var(--wa); }
+.result-cta { display: flex; flex-direction: column; gap: 10px; }
+
+/* ── PLANS ── */
+.plans-sec { padding: 80px 48px; background: var(--cream); }
+.plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+.plan-card { border-radius: 24px; padding: 32px; border: 1px solid rgba(29,158,117,.12); background: var(--cream); position: relative; transition: all .25s; }
+.plan-card:hover { border-color: var(--green-main); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(29,158,117,.12); }
+.plan-card.featured { background: var(--green-dark); border-color: transparent; }
+.plan-card.featured:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(10,74,53,.25); }
+.plan-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--green-main); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 14px; border-radius: 100px; white-space: nowrap; }
+.plan-name { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+.plan-card.featured .plan-name { color: rgba(200,240,224,.5); }
+.plan-price { font-family: var(--font-d); font-size: 40px; font-weight: 700; color: var(--text-dark); line-height: 1; margin-bottom: 4px; }
+.plan-card.featured .plan-price { color: var(--green-light); }
+.plan-period { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.plan-card.featured .plan-period { color: rgba(200,240,224,.45); }
+.plan-desc { font-size: 14px; color: var(--text-mid); line-height: 1.55; margin-bottom: 20px; }
+.plan-card.featured .plan-desc { color: rgba(200,240,224,.65); }
+.plan-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; }
+.plan-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; color: var(--text-mid); }
+.plan-card.featured .plan-list li { color: rgba(200,240,224,.75); }
+.plan-list li::before { content: '✓'; color: var(--green-main); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.plan-card.featured .plan-list li::before { color: var(--green-light); }
+
+@media (max-width: 900px) {
+  .pricing-sec, .estimator-sec, .plans-sec { padding: 56px 20px; }
+  .estimator-wrap { grid-template-columns: 1fr; }
+  .estimator-result { position: static; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; border-radius: 16px; }
+}
+@media (max-width: 540px) {
+  .tab-btn { font-size: 13px; padding: 8px 14px; }
+  .price-table td, .price-table thead th { padding: 10px 10px; font-size: 13px; }
+  .price-table td:first-child { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .plan-price { font-size: 32px; }
+  .est-row { flex-wrap: wrap; gap: 8px; }
+  .estimator-form h3 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Fresh<span>Drop</span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html" class="active">Pricing</a></li><li><a href="about.html">About</a></li></ul>
+  <a href="book.html" class="nav-cta btn"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Book pickup</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="book.html" class="mob-cta">Book a pickup →</a></div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb"><a href="index.html">Home</a> / Pricing</div>
+    <div class="section-label">Transparent pricing</div>
+    <h1 class="section-title">No hidden fees.<br><em>Ever.</em></h1>
+    <p class="section-sub">We show you exactly what everything costs before you book. What you see is what you pay.</p>
+  </div>
+</div>
+
+<div class="trust-strip">
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Free delivery over ₦5,000</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg>Pay on delivery</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Price confirmed before pickup</div>
+</div>
+
+<!-- PRICING TABLES -->
+<section class="pricing-sec">
+  <div class="fade-up">
+    <div class="section-label">Full price list</div>
+    <h2 class="section-title">All our <em>prices</em></h2>
+  </div>
+  <div class="tabs-wrap fade-up" style="margin-top:36px">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="wash" role="tab">Wash &amp; Fold</button>
+      <button class="tab-btn" data-tab="dry" role="tab">Dry Cleaning</button>
+      <button class="tab-btn" data-tab="iron" role="tab">Ironing</button>
+      <button class="tab-btn" data-tab="home" role="tab">Home &amp; Bedding</button>
+      <button class="tab-btn" data-tab="extra" role="tab">Extras</button>
+    </div>
+  </div>
+
+  <div class="tab-panel active" id="tab-wash">
+    <table class="price-table">
+      <thead><tr><th>Item</th><th>Unit</th><th>Price</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-icon">👕</span>Regular clothes (mixed)</td><td>Per kg</td><td><span class="price-tag">₦800</span></td><td>T-shirts, trousers, casual wear</td></tr>
+        <tr><td><span class="item-icon">👖</span>Jeans &amp; heavy items</td><td>Per kg</td><td><span class="price-tag">₦1,000</span></td><td>Denim, hoodies, thick fabric</td></tr>
+        <tr><td><span class="item-icon">🧦</span>Minimum order</td><td>Fixed</td><td><span class="price-tag">₦1,500</span></td><td>Applies to orders under 2kg</td></tr>
+        <tr><td><span class="item-icon">🏋️</span>Gym &amp; sportswear</td><td>Per kg</td><td><span class="price-tag">₦900</span></td><td>Includes deodourising treatment</td></tr>
+        <tr><td><span class="item-icon">👶</span>Baby clothes</td><td>Per kg</td><td><span class="price-tag">₦1,000</span></td><td>Gentle detergent, hypoallergenic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-dry">
+    <table class="price-table">
+      <thead><tr><th>Item</th><th>Unit</th><th>Price</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-icon">🥻</span>Agbada (3-piece)</td><td>Per set</td><td><span class="price-tag">₦5,500</span></td><td>Full dry clean + press</td></tr>
+        <tr><td><span class="item-icon">👔</span>Men's suit (2-piece)</td><td>Per set</td><td><span class="price-tag">₦4,500</span></td><td>Jacket + trousers, pressed</td></tr>
+        <tr><td><span class="item-icon">👗</span>Evening gown / ball dress</td><td>Per item</td><td><span class="price-tag">₦4,000</span></td><td>Beading &amp; embellishment safe</td></tr>
+        <tr><td><span class="item-icon">🥻</span>Aso-ebi / lace fabric</td><td>Per item</td><td><span class="price-tag">₦3,500</span></td><td>Hand treated, air dried</td></tr>
+        <tr><td><span class="item-icon">🧥</span>Winter coat / heavy jacket</td><td>Per item</td><td><span class="price-tag">₦3,000</span></td><td>Includes lint removal</td></tr>
+        <tr><td><span class="item-icon">👘</span>Traditional wear</td><td>Per item</td><td><span class="price-tag">₦3,000</span></td><td>Buba, kaftan, dashiki, etc.</td></tr>
+        <tr><td><span class="item-icon">👔</span>Dress shirt (dry clean)</td><td>Per item</td><td><span class="price-tag">₦1,800</span></td><td>Pressed &amp; returned on hanger</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-iron">
+    <table class="price-table">
+      <thead><tr><th>Item</th><th>Unit</th><th>Price</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-icon">👔</span>Office shirt</td><td>Per item</td><td><span class="price-tag">₦700</span></td><td>Starched on request (+₦200)</td></tr>
+        <tr><td><span class="item-icon">👖</span>Trousers</td><td>Per item</td><td><span class="price-tag">₦600</span></td><td>Crease pressed</td></tr>
+        <tr><td><span class="item-icon">👗</span>Dress / skirt</td><td>Per item</td><td><span class="price-tag">₦700</span></td><td>Steam ironed</td></tr>
+        <tr><td><span class="item-icon">👕</span>T-shirt / casual top</td><td>Per item</td><td><span class="price-tag">₦500</span></td><td></td></tr>
+        <tr><td><span class="item-icon">🥻</span>Agbada / traditional (iron only)</td><td>Per set</td><td><span class="price-tag">₦2,500</span></td><td>Pressed, not washed</td></tr>
+        <tr><td><span class="item-icon">👔</span>Suit jacket (iron only)</td><td>Per item</td><td><span class="price-tag">₦1,200</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-home">
+    <table class="price-table">
+      <thead><tr><th>Item</th><th>Unit</th><th>Price</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-icon">🛏️</span>Bedsheet set (single)</td><td>Per set</td><td><span class="price-tag">₦2,500</span></td><td>Sheet + pillowcase</td></tr>
+        <tr><td><span class="item-icon">🛏️</span>Bedsheet set (double/king)</td><td>Per set</td><td><span class="price-tag">₦3,000</span></td><td>Sheet + 2 pillowcases</td></tr>
+        <tr><td><span class="item-icon">🧸</span>Duvet insert</td><td>Per item</td><td><span class="price-tag">₦3,500</span></td><td>Deep clean + deodourise</td></tr>
+        <tr><td><span class="item-icon">🛋️</span>Sofa throw / blanket</td><td>Per item</td><td><span class="price-tag">₦2,000</span></td><td></td></tr>
+        <tr><td><span class="item-icon">🪟</span>Curtain panel (single)</td><td>Per panel</td><td><span class="price-tag">₦2,500</span></td><td>All fabric types</td></tr>
+        <tr><td><span class="item-icon">🪟</span>Curtain panel (blackout / heavy)</td><td>Per panel</td><td><span class="price-tag">₦3,200</span></td><td></td></tr>
+        <tr><td><span class="item-icon">🧶</span>Prayer mat</td><td>Per item</td><td><span class="price-tag">₦1,500</span></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tab-panel" id="tab-extra">
+    <table class="price-table">
+      <thead><tr><th>Item</th><th>Unit</th><th>Price</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="item-icon">👟</span>Sneakers (deep clean)</td><td>Per pair</td><td><span class="price-tag">₦2,500</span></td><td>Whitening + odour removal</td></tr>
+        <tr><td><span class="item-icon">👞</span>Dress shoes (polish)</td><td>Per pair</td><td><span class="price-tag">₦1,800</span></td><td>Leather conditioning included</td></tr>
+        <tr><td><span class="item-icon">🔵</span>Stain pre-treatment</td><td>Per garment</td><td><span class="price-tag">₦300</span></td><td>Applied before washing</td></tr>
+        <tr><td><span class="item-icon">💧</span>Fabric softener upgrade</td><td>Per kg</td><td><span class="price-tag">₦150</span></td><td>Premium scent softener</td></tr>
+        <tr><td><span class="item-icon">⚡</span>Express service (12h)</td><td>Flat fee</td><td><span class="price-tag">₦1,000</span></td><td>Subject to availability</td></tr>
+        <tr><td><span class="item-icon">🚚</span>Delivery (under ₦5,000 order)</td><td>Per trip</td><td><span class="price-tag">₦500–₦1,000</span></td><td>Based on distance</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ESTIMATOR -->
+<section class="estimator-sec">
+  <div class="fade-up">
+    <div class="section-label">Quick calculator</div>
+    <h2 class="section-title">Estimate your <em>order cost</em></h2>
+    <p class="section-sub" style="margin-top:10px">Get a rough idea of what your order might cost. We'll confirm the exact price when you book.</p>
+  </div>
+  <div class="estimator-wrap fade-up">
+    <div class="estimator-form">
+      <h3>Add your items</h3>
+      <div class="est-row"><div class="est-label"><span class="est-icon">🧺</span>Wash &amp; Fold (kg)</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="wf">−</button><span class="est-val" id="wf-val">0</span><button class="est-btn" data-action="inc" data-item="wf">+</button></div></div>
+      <div class="est-row"><div class="est-label"><span class="est-icon">👔</span>Dry Clean items</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="dc">−</button><span class="est-val" id="dc-val">0</span><button class="est-btn" data-action="inc" data-item="dc">+</button></div></div>
+      <div class="est-row"><div class="est-label"><span class="est-icon">♨️</span>Ironing items</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="ir">−</button><span class="est-val" id="ir-val">0</span><button class="est-btn" data-action="inc" data-item="ir">+</button></div></div>
+      <div class="est-row"><div class="est-label"><span class="est-icon">🛏️</span>Bedding sets</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="bd">−</button><span class="est-val" id="bd-val">0</span><button class="est-btn" data-action="inc" data-item="bd">+</button></div></div>
+      <div class="est-row"><div class="est-label"><span class="est-icon">🪟</span>Curtain panels</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="ct">−</button><span class="est-val" id="ct-val">0</span><button class="est-btn" data-action="inc" data-item="ct">+</button></div></div>
+      <div class="est-row"><div class="est-label"><span class="est-icon">👟</span>Shoe pairs</div><div class="est-controls"><button class="est-btn" data-action="dec" data-item="sh">−</button><span class="est-val" id="sh-val">0</span><button class="est-btn" data-action="inc" data-item="sh">+</button></div></div>
+    </div>
+
+    <div class="estimator-result">
+      <div class="result-title">Your estimate</div>
+      <div class="result-breakdown">
+        <div class="result-line" id="r-wf" style="display:none"><span>Wash &amp; Fold</span><span id="r-wf-val"></span></div>
+        <div class="result-line" id="r-dc" style="display:none"><span>Dry Cleaning</span><span id="r-dc-val"></span></div>
+        <div class="result-line" id="r-ir" style="display:none"><span>Ironing</span><span id="r-ir-val"></span></div>
+        <div class="result-line" id="r-bd" style="display:none"><span>Bedding</span><span id="r-bd-val"></span></div>
+        <div class="result-line" id="r-ct" style="display:none"><span>Curtains</span><span id="r-ct-val"></span></div>
+        <div class="result-line" id="r-sh" style="display:none"><span>Shoes</span><span id="r-sh-val"></span></div>
+        <div class="result-line total"><span>Estimated total</span><span id="r-total">₦0</span></div>
+      </div>
+      <div class="result-delivery" id="r-delivery-note">Add items above to see your estimate.</div>
+      <div class="result-cta">
+        <a href="book.html" class="btn btn-wa">Book this order →</a>
+        <p style="font-size:12px;color:rgba(200,240,224,.4);text-align:center">Final price confirmed before pickup</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans-sec">
+  <div class="fade-up">
+    <div class="section-label">Order packages</div>
+    <h2 class="section-title">Bundles that <em>save you money</em></h2>
+    <p class="section-sub" style="margin-top:10px">Regular customer? Our bundle packages offer great savings on your monthly laundry.</p>
+  </div>
+  <div class="plans-grid fade-up">
+    <div class="plan-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price">₦6,000</div>
+      <div class="plan-period">per week</div>
+      <div class="plan-desc">Perfect for a single person or couple with a regular laundry load.</div>
+      <ul class="plan-list">
+        <li>Up to 8kg wash &amp; fold</li>
+        <li>5 ironing items included</li>
+        <li>Free weekly pickup &amp; delivery</li>
+        <li>48-hour turnaround</li>
+      </ul>
+      <a href="book.html" class="btn btn-outline" style="width:100%;justify-content:center;">Get started →</a>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Most popular</div>
+      <div class="plan-name">Family</div>
+      <div class="plan-price" style="color:var(--green-light)">₦15,000</div>
+      <div class="plan-period">per week</div>
+      <div class="plan-desc">Ideal for a busy family that needs regular, reliable laundry care.</div>
+      <ul class="plan-list">
+        <li>Up to 20kg wash &amp; fold</li>
+        <li>15 ironing items included</li>
+        <li>1 dry clean item per week</li>
+        <li>Priority 24-hour turnaround</li>
+        <li>Dedicated pickup rider</li>
+      </ul>
+      <a href="book.html" class="btn btn-wa" style="width:100%;justify-content:center;">Get started →</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Business</div>
+      <div class="plan-price">Custom</div>
+      <div class="plan-period">for offices &amp; hospitality</div>
+      <div class="plan-desc">Hotels, restaurants, offices — we handle large recurring loads with SLA agreements.</div>
+      <ul class="plan-list">
+        <li>Unlimited volume capacity</li>
+        <li>Scheduled daily/weekly pickup</li>
+        <li>Dedicated account manager</li>
+        <li>Invoice billing available</li>
+        <li>Custom pricing</li>
+      </ul>
+      <a href="https://wa.me/2349135575902?text=Hi%20FreshDrop!%20I'm%20interested%20in%20a%20business%20account." class="btn btn-outline" style="width:100%;justify-content:center;" target="_blank">Contact us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner fade-up">
+    <h2 class="cta-title">Ready to order?<br><em>Let's go.</em></h2>
+    <p class="cta-sub">Book in 2 minutes. Price confirmed before pickup.</p>
+    <a href="book.html" class="btn btn-lg" style="background:#fff;color:var(--green-dark);">
+      <svg viewBox="0 0 24 24" fill="var(--wa)" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+      Book on WhatsApp
+    </a>
+    <p class="cta-note">No app · Pay on delivery · Cancel anytime</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="f-logo">Fresh<span>Drop</span></div><p class="f-tag">Lagos's freshest laundry &amp; dry cleaning.</p><a href="https://wa.me/2349135575902" class="f-wa" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Chat on WhatsApp</a></div>
+    <div class="f-col"><div class="f-col-h">Services</div><ul><li><a href="services.html">Wash &amp; Fold</a></li><li><a href="services.html">Dry Cleaning</a></li><li><a href="services.html">Ironing</a></li><li><a href="services.html">Bedding</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Company</div><ul><li><a href="about.html">About us</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="book.html">Book pickup</a></li><li><a href="track.html">Track order</a></li><li><a href="track.html">Track order</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Contact</div><ul><li><a href="https://wa.me/2349135575902" target="_blank">WhatsApp</a></li><li>Lagos, Nigeria</li><li>Mon–Sat, 7am–8pm</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="f-copy">© 2025 FreshDrop. All rights reserved.</div><div class="f-copy">Made with care in Lagos 🇳🇬</div></div>
+</footer>
+
+<a href="https://wa.me/2349135575902?text=Hi%20FreshDrop!" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg></a>
+
+<script src="script.js"></script>
+<script>
+// ── Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// ── Estimator
+const prices = { wf: 800, dc: 2800, ir: 650, bd: 3000, ct: 2500, sh: 2000 };
+const labels = { wf: 'Wash & Fold', dc: 'Dry Cleaning', ir: 'Ironing', bd: 'Bedding', ct: 'Curtains', sh: 'Shoes' };
+const state = { wf: 0, dc: 0, ir: 0, bd: 0, ct: 0, sh: 0 };
+
+function fmt(n) { return '₦' + n.toLocaleString(); }
+
+function updateEstimate() {
+  let total = 0;
+  Object.keys(state).forEach(k => {
+    const row = document.getElementById('r-' + k);
+    if (state[k] > 0) {
+      const subtotal = state[k] * prices[k];
+      total += subtotal;
+      row.style.display = 'flex';
+      document.getElementById('r-' + k + '-val').textContent = fmt(subtotal);
+    } else {
+      row.style.display = 'none';
+    }
+  });
+  document.getElementById('r-total').textContent = fmt(total);
+  const note = document.getElementById('r-delivery-note');
+  if (total === 0) {
+    note.innerHTML = 'Add items above to see your estimate.';
+  } else if (total >= 5000) {
+    note.innerHTML = '🎉 <strong style="color:var(--wa)">Free delivery</strong> included on this order!';
+  } else {
+    const rem = 5000 - total;
+    note.innerHTML = `Add <strong style="color:var(--green-light)">${fmt(rem)}</strong> more to unlock free delivery.`;
+  }
+}
+
+document.querySelectorAll('.est-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.dataset.item;
+    const action = btn.dataset.action;
+    if (action === 'inc') state[item]++;
+    else if (action === 'dec' && state[item] > 0) state[item]--;
+    document.getElementById(item + '-val').textContent = state[item];
+    updateEstimate();
+  });
+});
+</script>
+</body>
+</html>

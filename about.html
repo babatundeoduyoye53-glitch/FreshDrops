@@ -1,0 +1,292 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#0a4a35"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About — FreshDrop Lagos</title>
+<meta name="description" content="Learn about FreshDrop — Lagos's freshest laundry and dry cleaning service. Our story, mission, and values.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FreshDrop">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freshdrop.ng/about.html">
+<meta property="og:title" content="About FreshDrop — Built in Lagos, for Lagos">
+<meta property="og:description" content="FreshDrop was born from a simple frustration — laundry in Lagos shouldn't be this hard. Learn our story, values, and the team behind your fresh clothes.">
+<meta property="og:image" content="https://freshdrop.ng/og-image.png">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="FreshDrop">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About FreshDrop — Built in Lagos, for Lagos">
+<meta name="twitter:description" content="FreshDrop was born from a simple frustration — laundry in Lagos shouldn't be this hard.">
+<meta name="twitter:image" content="https://freshdrop.ng/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.sec { padding: 96px 48px; }
+.sec.alt { background: var(--off-white); }
+.sec.dark { background: var(--green-dark); }
+
+/* Story */
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 56px; }
+.story-visual { background: linear-gradient(145deg, var(--green-mist), var(--green-pale)); border-radius: 28px; overflow: hidden; border: 1px solid rgba(29,158,117,.15); position: relative; min-height: 380px; }
+.story-big-em { font-size: 80px; display: block; margin-bottom: 16px; }
+.story-quote { font-family: var(--font-d); font-size: 22px; font-style: italic; font-weight: 300; color: var(--green-dark); line-height: 1.45; }
+.story-body p { font-size: 16px; line-height: 1.8; color: var(--text-mid); margin-bottom: 20px; }
+.story-body p:last-child { margin-bottom: 0; }
+.story-body strong { color: var(--text-dark); font-weight: 600; }
+
+/* Values */
+.values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+.value-card { background: var(--cream); border: 1px solid rgba(29,158,117,.1); border-radius: 24px; padding: 32px; transition: all .25s; }
+.value-card:hover { border-color: var(--green-main); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(29,158,117,.1); }
+.value-icon { font-size: 36px; margin-bottom: 18px; }
+.value-title { font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; letter-spacing: -.3px; }
+.value-desc { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+/* Numbers */
+.nums-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: rgba(255,255,255,.06); border-radius: 24px; overflow: hidden; }
+.num-box { background: rgba(255,255,255,.04); padding: 36px 24px; text-align: center; transition: background .2s; }
+.num-box:hover { background: rgba(255,255,255,.08); }
+.num-big { font-family: var(--font-d); font-size: 48px; font-weight: 700; color: var(--green-light); line-height: 1; margin-bottom: 8px; }
+.num-label { font-size: 14px; color: rgba(200,240,224,.55); }
+
+/* Why us */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 52px; }
+.why-item { display: flex; gap: 18px; padding: 24px; background: var(--cream); border-radius: 20px; border: 1px solid rgba(29,158,117,.1); transition: all .25s; }
+.why-item:hover { border-color: var(--green-main); box-shadow: 0 8px 32px rgba(29,158,117,.08); }
+.why-num { font-family: var(--font-d); font-size: 36px; font-weight: 700; color: var(--green-pale); line-height: 1; flex-shrink: 0; min-width: 48px; }
+.why-title { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.why-desc { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+/* Team */
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 52px; }
+.team-card { background: var(--cream); border: 1px solid rgba(29,158,117,.1); border-radius: 24px; padding: 28px; text-align: center; transition: all .25s; }
+.team-card:hover { border-color: var(--green-main); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(29,158,117,.1); }
+.team-avatar { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--green-pale), var(--green-mist)); margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; border: 2px solid rgba(29,158,117,.2); }
+.team-name { font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+.team-role { font-size: 13px; color: var(--green-main); font-weight: 600; margin-bottom: 10px; }
+.team-bio { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+/* Testimonials */
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 48px; }
+
+@media (max-width: 1100px) {
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 900px) {
+  .sec { padding: 56px 20px; }
+  .story-grid { grid-template-columns: 1fr; gap: 32px; }
+  .values-grid { grid-template-columns: 1fr; }
+  .nums-grid { grid-template-columns: repeat(2,1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: repeat(2,1fr); }
+  .testi-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .team-grid { grid-template-columns: 1fr 1fr; }
+  .num-big { font-size: 36px; }
+  .story-quote { font-size: 18px; }
+  .why-num { font-size: 28px; min-width: 36px; }
+}
+</style>
+</head>
+<body>
+
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Fresh<span>Drop</span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html" class="active">About</a></li></ul>
+  <a href="book.html" class="nav-cta btn"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Book pickup</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="book.html" class="mob-cta">Book a pickup →</a></div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="page-breadcrumb"><a href="index.html">Home</a> / About</div>
+    <div class="section-label">Our story</div>
+    <h1 class="section-title">Built in Lagos,<br><em>for Lagos.</em></h1>
+    <p class="section-sub">FreshDrop was born from a simple frustration — laundry in Lagos shouldn't be this hard. We set out to fix that.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="sec">
+  <div class="story-grid">
+    <div class="story-visual fade-up">
+      <img
+        src="images/folded.jpg"
+        alt="Neatly organised fresh clothes — FreshDrop Lagos"
+        loading="lazy"
+        style="width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;"
+      >
+      <div style="position:absolute;bottom:24px;left:24px;right:24px;background:rgba(10,74,53,.85);backdrop-filter:blur(8px);border-radius:16px;padding:18px 20px;">
+        <div style="font-family:var(--font-d);font-size:17px;font-style:italic;font-weight:300;color:#fff;line-height:1.45;">"Your clothes deserve better than a bucket and a prayer."</div>
+      </div>
+    </div>
+    <div class="story-body fade-up">
+      <div class="section-label">How it started</div>
+      <h2 class="section-title">From frustration<br>to <em>fresh clothes</em></h2>
+      <p>It started in 2023, when our founder Emeka returned from a trip to find his laundry service had closed, his dry cleaner had damaged his favourite suit, and his backup option wanted 5 days just to wash a bag of shirts. <strong>There had to be a better way.</strong></p>
+      <p>FreshDrop launched in Lekki with one rider, a WhatsApp number, and a promise: <strong>24-hour turnaround, no excuses.</strong> Word spread fast. Within three months we were serving over 100 regular customers across Lagos Island and Mainland.</p>
+      <p>Today we're a small but tight-knit team proud to handle thousands of kilos of laundry every month — and still personally respond to every WhatsApp message ourselves.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="sec dark fade-up" style="padding-top:60px;padding-bottom:60px">
+  <div class="nums-grid">
+    <div class="num-box"><div class="num-big">2023</div><div class="num-label">Founded in Lagos</div></div>
+    <div class="num-box"><div class="num-big">500+</div><div class="num-label">Orders completed</div></div>
+    <div class="num-box"><div class="num-big">4.9★</div><div class="num-label">Average rating</div></div>
+    <div class="num-box"><div class="num-big">10+</div><div class="num-label">Areas covered</div></div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="sec alt">
+  <div class="fade-up">
+    <div class="section-label">What we believe</div>
+    <h2 class="section-title">Our <em>values</em></h2>
+    <p class="section-sub">Three things we never compromise on, no matter how busy we get.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value-card fade-up">
+      <div class="value-icon">⏱️</div>
+      <div class="value-title">Speed without shortcuts</div>
+      <div class="value-desc">We commit to 24-hour turnaround because we know your time is valuable. But fast never means rushed — every item gets the attention it deserves.</div>
+    </div>
+    <div class="value-card fade-up">
+      <div class="value-icon">💬</div>
+      <div class="value-title">Honest communication</div>
+      <div class="value-desc">If there's a stain we can't remove, a delay we can't avoid, or a price that changes — we'll tell you immediately. No surprises, no excuses.</div>
+    </div>
+    <div class="value-card fade-up">
+      <div class="value-icon">🤲</div>
+      <div class="value-title">Care like it's ours</div>
+      <div class="value-desc">We treat every piece of clothing as if it belongs to someone we love. Because it does. Your Agbada, your lace, your favourite shirt — all handled with respect.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="sec">
+  <div class="fade-up">
+    <div class="section-label">Why FreshDrop</div>
+    <h2 class="section-title">What makes us<br><em>different</em></h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <div><div class="why-title">WhatsApp-first booking</div><div class="why-desc">No app to download. No account to create. Just send us a message and we handle the rest. It's how Lagos operates — so it's how we operate.</div></div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">02</div>
+      <div><div class="why-title">We come to you</div><div class="why-desc">You never have to leave your house. We pick up from your door and deliver back to your door. Every single time.</div></div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">03</div>
+      <div><div class="why-title">Every item tagged & tracked</div><div class="why-desc">We count and record every item at pickup. You'll always know exactly what we have and you'll get it all back. Nothing gets lost.</div></div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">04</div>
+      <div><div class="why-title">Pay only on delivery</div><div class="why-desc">We only collect payment when your clothes are back in your hands and you're satisfied. That's our guarantee.</div></div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">05</div>
+      <div><div class="why-title">Premium detergents</div><div class="why-desc">We use gentle, skin-safe detergents that are tough on dirt but soft on fabrics. No harsh chemicals that damage your clothes over time.</div></div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">06</div>
+      <div><div class="why-title">Real humans, always</div><div class="why-desc">When you message us, a real person replies. Not a bot. Not a template. We know our customers by name.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="sec alt">
+  <div class="fade-up">
+    <div class="section-label">The team</div>
+    <h2 class="section-title">The people behind<br><em>your fresh clothes</em></h2>
+    <p class="section-sub">A small team doing big work, one pickup at a time.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">👨🏾‍💼</div>
+      <div class="team-name">Emeka Okafor</div>
+      <div class="team-role">Founder & CEO</div>
+      <div class="team-bio">Started FreshDrop after one too many damaged suits. Obsessed with clean clothes and on-time delivery.</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">👩🏾‍🔧</div>
+      <div class="team-name">Amaka Eze</div>
+      <div class="team-role">Head of Operations</div>
+      <div class="team-bio">Keeps every order on track. If your clothes come back perfect and on time, it's Amaka you can thank.</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">👨🏾‍🏭</div>
+      <div class="team-name">Seun Adeyemi</div>
+      <div class="team-role">Lead Cleaner</div>
+      <div class="team-bio">10+ years in dry cleaning. Has treated stains that most people would give up on. A true artist.</div>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">👩🏾‍💬</div>
+      <div class="team-name">Bisi Ogunwale</div>
+      <div class="team-role">Customer Experience</div>
+      <div class="team-bio">Manages every WhatsApp conversation. Friendly, fast, and always finds a solution. Our customers love her.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec">
+  <div class="fade-up" style="text-align:center">
+    <div class="section-label centered no-line">What people say</div>
+    <h2 class="section-title">Lagos <em>loves us</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"Been using FreshDrop for 6 months. They've never been late, never lost anything, and my clothes always come back smelling incredible."</p><div class="t-author"><div class="t-avatar">NK</div><div><div class="t-name">Ngozi Kalu</div><div class="t-loc">Lekki, Lagos</div></div></div></div>
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"I sent my Agbada set for a family event. They dry cleaned and pressed it perfectly. You'd think it was brand new. Highly recommend."</p><div class="t-author"><div class="t-avatar">SO</div><div><div class="t-name">Sola Oladele</div><div class="t-loc">Surulere, Lagos</div></div></div></div>
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"The WhatsApp booking is genius. I message them in the morning, they pick up by noon, and I have everything back the next day. Perfect."</p><div class="t-author"><div class="t-avatar">CF</div><div><div class="t-name">Chisom Fabunmi</div><div class="t-loc">Victoria Island</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner fade-up">
+    <h2 class="cta-title">Come experience it<br><em>yourself.</em></h2>
+    <p class="cta-sub">Book your first pickup and see why hundreds of Lagos residents trust FreshDrop.</p>
+    <a href="book.html" class="btn btn-lg" style="background:#fff;color:var(--green-dark);">
+      <svg viewBox="0 0 24 24" fill="var(--wa)" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+      Book on WhatsApp
+    </a>
+    <p class="cta-note">No app · Pay on delivery · Cancel anytime</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="f-logo">Fresh<span>Drop</span></div><p class="f-tag">Lagos's freshest laundry &amp; dry cleaning.</p><a href="https://wa.me/2349135575902" class="f-wa" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Chat on WhatsApp</a></div>
+    <div class="f-col"><div class="f-col-h">Services</div><ul><li><a href="services.html">Wash &amp; Fold</a></li><li><a href="services.html">Dry Cleaning</a></li><li><a href="services.html">Ironing</a></li><li><a href="services.html">Bedding</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Company</div><ul><li><a href="about.html">About us</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="book.html">Book pickup</a></li><li><a href="track.html">Track order</a></li><li><a href="track.html">Track order</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Contact</div><ul><li><a href="https://wa.me/2349135575902" target="_blank">WhatsApp</a></li><li>Lagos, Nigeria</li><li>Mon–Sat, 7am–8pm</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="f-copy">© 2025 FreshDrop. All rights reserved.</div><div class="f-copy">Made with care in Lagos 🇳🇬</div></div>
+</footer>
+
+<a href="https://wa.me/2349135575902?text=Hi%20FreshDrop!" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg></a>
+
+<script src="script.js"></script>
+</body>
+</html>

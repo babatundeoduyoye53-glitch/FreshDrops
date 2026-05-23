@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#0a4a35"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>FreshDrop — Laundry & Dry Cleaning, Lagos</title>
+<meta name="description" content="Lagos's freshest laundry service. Pickup, wash, and delivery in 24hrs. Book via WhatsApp.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FreshDrop">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freshdrop.ng/">
+<meta property="og:title" content="FreshDrop — Laundry & Dry Cleaning, Lagos">
+<meta property="og:description" content="Lagos's freshest laundry service. We pick up, wash, and deliver back to your door in 24 hours. No app needed — just WhatsApp.">
+<meta property="og:image" content="https://freshdrop.ng/og-image.png">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="FreshDrop">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FreshDrop — Laundry & Dry Cleaning, Lagos">
+<meta name="twitter:description" content="Lagos's freshest laundry service. Pickup, wash, and delivery in 24hrs. Book via WhatsApp.">
+<meta name="twitter:image" content="https://freshdrop.ng/og-image.png">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "FreshDrop",
+  "description": "Lagos's freshest laundry and dry cleaning service. Pickup, wash, and delivery in 24 hours.",
+  "url": "https://freshdrop.ng",
+  "telephone": "+2349135575902",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lagos",
+    "addressCountry": "NG"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": "6.5244",
+    "longitude": "3.3792"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "07:00",
+      "closes": "20:00"
+    }
+  ],
+  "priceRange": "₦₦",
+  "servesCuisine": null,
+  "sameAs": [],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+2349135575902",
+    "contactType": "customer service",
+    "contactOption": "TollFree",
+    "availableLanguage": "English"
+  }
+}
+</script>
+
+<link rel="preload" as="image" href="images/hero.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: center; padding: 0; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 20% 50%, rgba(93,202,165,.12) 0%, transparent 70%), var(--cream); }
+.hero-blob { display: none; }
+.hero-inner { position: relative; z-index: 1; max-width: 580px; padding: 120px 48px 80px 48px; }
+.hero-img { position: relative; height: 100vh; overflow: hidden; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hero-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, var(--cream) 0%, transparent 30%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(29,158,117,.1); border: 1px solid rgba(29,158,117,.2); color: var(--green-mid); font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 100px; margin-bottom: 28px; animation: fadeUp .6s ease both; }
+.hero-dot { width: 7px; height: 7px; background: var(--green-main); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:.5; transform:scale(.8); } }
+.hero h1 { font-family: var(--font-d); font-size: clamp(50px, 7vw, 84px); font-weight: 700; line-height: 1.03; color: var(--text-dark); letter-spacing: -2.5px; margin-bottom: 22px; animation: fadeUp .7s .1s ease both; }
+.hero h1 em { font-style: italic; color: var(--green-main); font-weight: 300; }
+.hero-sub { font-size: 18px; line-height: 1.65; color: var(--text-mid); max-width: 480px; margin-bottom: 36px; animation: fadeUp .7s .2s ease both; }
+.hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+.hero-ghost { color: var(--text-mid); font-size: 15px; font-weight: 500; text-decoration: none; border-bottom: 1.5px solid var(--green-pale); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.hero-ghost:hover { color: var(--green-main); border-color: var(--green-main); }
+.hero-stats { display: flex; gap: 40px; margin-top: 60px; animation: fadeUp .7s .4s ease both; }
+.stat-n { font-family: var(--font-d); font-size: 38px; font-weight: 700; color: var(--green-dark); line-height: 1; }
+.stat-l { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── SERVICES ── */
+.services-sec { padding: 96px 48px; background: var(--off-white); }
+.services-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 52px; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 36px; }
+.services-more { text-align: center; }
+
+/* ── HOW ── */
+.how-sec { padding: 96px 48px; background: var(--cream); }
+.how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+.steps { display: flex; flex-direction: column; }
+.step { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid rgba(29,158,117,.1); }
+.step:first-child { padding-top: 0; }
+.step:last-child { border-bottom: none; padding-bottom: 0; }
+.step-num { width: 38px; height: 38px; border-radius: 50%; background: var(--green-main); color: #fff; font-family: var(--font-d); font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform .3s; }
+.step:hover .step-num { transform: scale(1.12); }
+.step-t { font-size: 16px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+.step-d { font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+.how-card { border-radius: 28px; overflow: hidden; border: 1px solid rgba(29,158,117,.15); position: relative; min-height: 420px; }
+.how-card-img { width: 100%; height: 100%; object-fit: cover; display: block; position: absolute; inset: 0; }
+.how-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,74,53,.92) 0%, rgba(10,74,53,.5) 50%, transparent 100%); }
+.how-card-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 36px; }
+.how-card-em { font-size: 48px; display: block; margin-bottom: 14px; }
+.how-card-title { font-family: var(--font-d); font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.2; }
+.how-card-sub { font-size: 14px; color: rgba(200,240,224,.8); line-height: 1.6; }
+
+/* ── NUMBERS ── */
+.numbers-sec { background: var(--green-dark); padding: 60px 48px; }
+.numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(255,255,255,.06); border-radius: var(--r); overflow: hidden; }
+.num-item { background: rgba(255,255,255,.04); padding: 32px 24px; text-align: center; transition: background .2s; }
+.num-item:hover { background: rgba(255,255,255,.08); }
+.num-n { font-family: var(--font-d); font-size: 44px; font-weight: 700; color: var(--green-light); line-height: 1; margin-bottom: 6px; }
+.num-l { font-size: 14px; color: rgba(200,240,224,.6); }
+
+/* ── TESTIMONIALS ── */
+.testi-sec { padding: 96px 48px; background: var(--off-white); }
+.testi-head { text-align: center; margin-bottom: 52px; }
+.t-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-inner { padding: 100px 20px 48px; max-width: 100%; }
+  .hero-img { height: 320px; }
+  .hero-img::after { background: linear-gradient(to bottom, var(--cream) 0%, transparent 30%); }
+  .hero-stats { gap: 24px; }
+  .services-sec, .how-sec, .testi-sec { padding: 64px 20px; }
+  .services-head { flex-direction: column; align-items: flex-start; }
+  .how-grid { grid-template-columns: 1fr; gap: 36px; }
+  .how-card { min-height: 320px; }
+  .numbers-sec { padding: 48px 20px; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .hero h1 { letter-spacing: -1.5px; }
+  .hero-sub { font-size: 16px; }
+  .hero-actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-img { height: 240px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; }
+  .hero-stats > div { text-align: center; padding: 16px 8px; border-right: 1px solid rgba(29,158,117,.12); }
+  .hero-stats > div:last-child { border-right: none; }
+  .stat-n { font-size: 26px; }
+  .stat-l { font-size: 11px; }
+  .num-n { font-size: 32px; }
+  .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-card { min-height: 280px; }
+  .how-card-content { padding: 24px; }
+}
+</style>
+</head>
+<body>
+<div id="preloader"><div class="preloader-logo">Fresh<span>Drop</span></div><div class="preloader-bar"><div class="preloader-bar-fill"></div></div><div class="preloader-tagline">Lagos's freshest laundry</div></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Fresh<span>Drop</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta btn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+    Book pickup
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="about.html">About</a>
+  <a href="book.html" class="mob-cta">Book a pickup →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="hero-dot"></span>Now serving Lagos Island &amp; Mainland</div>
+    <h1>Laundry done<br><em>fresh &amp; fast.</em></h1>
+    <p class="hero-sub">We pick up your clothes, wash them with care, and deliver back to your door — all within 24 hours. No app needed.</p>
+    <div class="hero-actions">
+      <a href="book.html" class="btn btn-wa btn-lg">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+        Book your pickup
+      </a>
+      <a href="services.html" class="hero-ghost">Explore services →</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">24h</div><div class="stat-l">Turnaround</div></div>
+      <div><div class="stat-n">500+</div><div class="stat-l">Happy customers</div></div>
+      <div><div class="stat-n">4.9★</div><div class="stat-l">Average rating</div></div>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img
+      src="images/hero.jpg"
+      alt="Neatly folded fresh laundry — FreshDrop Lagos"
+      loading="eager"
+      fetchpriority="high"
+      crossorigin="anonymous"
+    >
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l5 5L20 7"/></svg>Free pickup &amp; delivery</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Safe handling guaranteed</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Ready in 24 hours</div>
+  <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><path d="M1 10h22"/></svg>Pay on delivery</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-sec">
+  <div class="services-head fade-up">
+    <div>
+      <div class="section-label">What we do</div>
+      <h2 class="section-title">Services built for<br><em>Lagos life</em></h2>
+    </div>
+    <p class="section-sub" style="max-width:320px">From everyday wash &amp; fold to delicate dry cleaning — handled with care.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up"><div class="sc-icon">🧺</div><div class="sc-name">Wash &amp; Fold</div><div class="sc-desc">Machine washed, dried, and neatly folded. Great for everyday clothes.</div><span class="sc-price">From ₦800/kg</span></div>
+    <div class="service-card fade-up"><div class="sc-icon">👔</div><div class="sc-name">Dry Cleaning</div><div class="sc-desc">Professional care for suits, lace, and special occasion outfits.</div><span class="sc-price">From ₦2,500/item</span></div>
+    <div class="service-card fade-up"><div class="sc-icon">♨️</div><div class="sc-name">Ironing Only</div><div class="sc-desc">Already washed? We'll press everything to a sharp, crisp finish.</div><span class="sc-price">From ₦500/item</span></div>
+    <div class="service-card fade-up"><div class="sc-icon">🛏️</div><div class="sc-name">Bedding &amp; Duvet</div><div class="sc-desc">Bedsheets, duvet covers, and pillowcases — fresh and sanitised.</div><span class="sc-price">From ₦3,000/set</span></div>
+  </div>
+  <div class="services-more fade-up">
+    <a href="services.html" class="btn btn-outline">View all services &amp; pricing →</a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-sec">
+  <div class="fade-up">
+    <div class="section-label">The process</div>
+    <h2 class="section-title">Ready in <em>4 simple steps</em></h2>
+  </div>
+  <div class="how-grid">
+    <div class="steps fade-up">
+      <div class="step"><div class="step-num">1</div><div><div class="step-t">Book on WhatsApp</div><div class="step-d">Message us your address and what you need — that's it. No app, no login.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div><div class="step-t">We come to you</div><div class="step-d">Our rider picks up your laundry bag from your door at a time that suits you.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div><div class="step-t">We clean with care</div><div class="step-d">Your clothes are washed, dried, and packaged to a high standard.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div><div class="step-t">Delivered fresh</div><div class="step-d">Back at your door within 24 hours. Clean, fresh, ready to wear.</div></div></div>
+    </div>
+    <div class="how-card fade-up">
+      <img
+        class="how-card-img"
+        src="images/ironing.jpg"
+        alt="Professional steam ironing — FreshDrop Lagos"
+        loading="lazy"
+      >
+      <div class="how-card-overlay"></div>
+      <div class="how-card-content">
+        <span class="how-card-em">🫧</span>
+        <div class="how-card-title">No app. No login.<br>Just WhatsApp.</div>
+        <div class="how-card-sub">Book in seconds, track with a message, pay cash or transfer on delivery. As simple as it should be.</div>
+        <div style="margin-top:24px">
+          <a href="book.html" class="btn btn-wa">Start your first order →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<div class="numbers-sec">
+  <div class="numbers-grid">
+    <div class="num-item fade-up"><div class="num-n">500+</div><div class="num-l">Orders completed</div></div>
+    <div class="num-item fade-up"><div class="num-n">24h</div><div class="num-l">Average turnaround</div></div>
+    <div class="num-item fade-up"><div class="num-n">4.9★</div><div class="num-l">Customer rating</div></div>
+    <div class="num-item fade-up"><div class="num-n">10+</div><div class="num-l">Lagos areas covered</div></div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <div class="testi-head fade-up">
+    <div class="section-label centered no-line">Customer love</div>
+    <h2 class="section-title">Lagos people <em>trust us</em></h2>
+  </div>
+  <div class="t-grid">
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"Honestly the best laundry experience I've had in Lagos. They came same day, clothes came back the next morning smelling amazing."</p><div class="t-author"><div class="t-avatar">AO</div><div><div class="t-name">Adaeze Okonkwo</div><div class="t-loc">Victoria Island</div></div></div></div>
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"My Agbada for my sister's wedding looked perfect. They handled it like it was their own. Very professional, very fast."</p><div class="t-author"><div class="t-avatar">TB</div><div><div class="t-name">Tunde Babatunde</div><div class="t-loc">Lekki Phase 1</div></div></div></div>
+    <div class="t-card fade-up"><div class="t-stars">★★★★★</div><p class="t-text">"I send my office shirts every week. The starching is always perfect. WhatsApp booking makes it so easy — no stress at all."</p><div class="t-author"><div class="t-avatar">CE</div><div><div class="t-name">Chidi Eze</div><div class="t-loc">Surulere</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner fade-up">
+    <h2 class="cta-title">Ready for<br><em>fresher clothes?</em></h2>
+    <p class="cta-sub">Book your first pickup today. It takes less than 2 minutes.</p>
+    <a href="book.html" class="btn btn-lg" style="background:#fff;color:var(--green-dark);box-shadow:0 8px 40px rgba(0,0,0,.15);">
+      <svg viewBox="0 0 24 24" fill="var(--wa)" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+      Book on WhatsApp
+    </a>
+    <p class="cta-note">No app · Pay on delivery · Cancel anytime</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">Fresh<span>Drop</span></div>
+      <p class="f-tag">Lagos's freshest laundry &amp; dry cleaning. Fast, affordable, reliable.</p>
+      <a href="https://wa.me/2349135575902" class="f-wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <div class="f-col"><div class="f-col-h">Services</div><ul><li><a href="services.html">Wash &amp; Fold</a></li><li><a href="services.html">Dry Cleaning</a></li><li><a href="services.html">Ironing</a></li><li><a href="services.html">Bedding &amp; Duvet</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Company</div><ul><li><a href="about.html">About us</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="book.html">Book a pickup</a></li><li><a href="track.html">Track order</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Contact</div><ul><li><a href="https://wa.me/2349135575902" target="_blank">WhatsApp</a></li><li>Lagos, Nigeria</li><li>Mon–Sat, 7am–8pm</li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="f-copy">© 2025 FreshDrop. All rights reserved.</div>
+    <div class="f-copy">Made with care in Lagos 🇳🇬</div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/2349135575902?text=Hi%20FreshDrop!%20I'd%20like%20to%20book%20a%20pickup." class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>

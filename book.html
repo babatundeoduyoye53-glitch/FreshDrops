@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#0a4a35"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Book a Pickup — FreshDrop Lagos</title>
+<meta name="description" content="Book your laundry pickup with FreshDrop in 3 simple steps. We'll confirm your order on WhatsApp.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FreshDrop">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://freshdrop.ng/book.html">
+<meta property="og:title" content="Book a Laundry Pickup — FreshDrop Lagos">
+<meta property="og:description" content="Book your laundry pickup in 3 simple steps. We pick up, wash, and deliver back to your door in 24 hours. Pay on delivery.">
+<meta property="og:image" content="https://freshdrop.ng/og-image.png">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="FreshDrop">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a Laundry Pickup — FreshDrop Lagos">
+<meta name="twitter:description" content="Book your laundry pickup in 3 simple steps. Pay on delivery.">
+<meta name="twitter:image" content="https://freshdrop.ng/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── BOOKING LAYOUT ── */
+.book-wrap { display: grid; grid-template-columns: 1fr 380px; gap: 40px; max-width: 1100px; margin: 0 auto; padding: 120px 48px 80px; align-items: start; }
+
+/* Progress */
+.progress-bar { display: flex; align-items: center; margin-bottom: 36px; }
+.prog-step { display: flex; align-items: center; gap: 10px; }
+.prog-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: 2px solid rgba(29,158,117,.2); color: var(--text-muted); transition: all .3s; flex-shrink: 0; }
+.prog-label { font-size: 13px; font-weight: 600; color: var(--text-muted); transition: color .3s; }
+.prog-step.active .prog-num { background: var(--green-main); border-color: var(--green-main); color: #fff; }
+.prog-step.active .prog-label { color: var(--green-main); }
+.prog-step.done .prog-num { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.prog-step.done .prog-label { color: var(--green-dark); }
+.prog-line { flex: 1; height: 2px; background: rgba(29,158,117,.15); margin: 0 12px; border-radius: 2px; position: relative; overflow: hidden; }
+.prog-line.done { background: var(--green-dark); }
+
+/* Step panels */
+.step-panel { display: none; animation: fadeUp .4s ease both; }
+.step-panel.active { display: block; }
+
+/* Step title */
+.step-head { margin-bottom: 28px; }
+.step-head h2 { font-family: var(--font-d); font-size: 30px; font-weight: 700; color: var(--text-dark); letter-spacing: -1px; margin-bottom: 6px; }
+.step-head h2 em { font-style: italic; color: var(--green-main); font-weight: 300; }
+.step-head p { font-size: 15px; color: var(--text-muted); }
+
+/* Service selection cards */
+.service-select-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 28px; }
+.svc-option { position: relative; }
+.svc-option input[type="checkbox"] { position: absolute; opacity: 0; width: 0; height: 0; }
+.svc-option label { display: flex; align-items: flex-start; gap: 14px; padding: 18px; border: 1.5px solid rgba(29,158,117,.15); border-radius: 16px; cursor: pointer; background: var(--cream); transition: all .2s; user-select: none; }
+.svc-option label:hover { border-color: var(--green-main); background: var(--green-mist); }
+.svc-option input:checked + label { border-color: var(--green-main); background: var(--green-mist); box-shadow: 0 0 0 3px rgba(29,158,117,.1); }
+.svc-check { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid rgba(29,158,117,.3); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; transition: all .2s; background: #fff; }
+.svc-option input:checked + label .svc-check { background: var(--green-main); border-color: var(--green-main); }
+.svc-check-tick { display: none; color: #fff; font-size: 13px; font-weight: 700; }
+.svc-option input:checked + label .svc-check-tick { display: block; }
+.svc-em { font-size: 24px; flex-shrink: 0; }
+.svc-opt-name { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+.svc-opt-price { font-size: 12px; color: var(--text-muted); }
+
+/* Form fields */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-label { font-size: 13px; font-weight: 600; color: var(--text-dark); }
+.form-label span { color: var(--green-main); }
+.form-input, .form-select, .form-textarea { font-family: var(--font-b); font-size: 15px; color: var(--text-dark); background: var(--cream); border: 1.5px solid rgba(29,158,117,.18); border-radius: 12px; padding: 12px 16px; width: 100%; outline: none; transition: border-color .2s, box-shadow .2s; }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(29,158,117,.1); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(58,82,69,.35); }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237a9688' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 40px; }
+.input-note { font-size: 12px; color: var(--text-muted); }
+.input-error { font-size: 12px; color: #d63e1c; display: none; }
+.form-group.error .form-input, .form-group.error .form-select, .form-group.error .form-textarea { border-color: #d63e1c; }
+.form-group.error .input-error { display: block; }
+
+/* Time slots */
+.time-slots { display: flex; gap: 10px; flex-wrap: wrap; }
+.time-slot { position: relative; }
+.time-slot input[type="radio"] { position: absolute; opacity: 0; }
+.time-slot label { display: block; padding: 10px 18px; border: 1.5px solid rgba(29,158,117,.18); border-radius: 100px; cursor: pointer; font-size: 14px; font-weight: 500; color: var(--text-mid); transition: all .2s; white-space: nowrap; }
+.time-slot label:hover { border-color: var(--green-main); color: var(--green-main); }
+.time-slot input:checked + label { background: var(--green-main); border-color: var(--green-main); color: #fff; }
+
+/* Navigation buttons */
+.step-nav { display: flex; gap: 12px; margin-top: 28px; align-items: center; }
+.btn-next, .btn-back { font-family: var(--font-b); font-size: 15px; font-weight: 600; padding: 13px 26px; border-radius: 100px; cursor: pointer; border: none; transition: all .2s; }
+.btn-next { background: var(--green-dark); color: var(--green-pale); flex: 1; }
+.btn-next:hover { background: var(--green-mid); }
+.btn-back { background: none; color: var(--text-muted); border: 1.5px solid rgba(29,158,117,.2); }
+.btn-back:hover { border-color: var(--green-main); color: var(--green-main); }
+
+/* Review step */
+.review-section { background: var(--off-white); border-radius: 20px; padding: 24px; margin-bottom: 16px; }
+.review-section-title { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+.review-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid rgba(29,158,117,.08); font-size: 14px; gap: 16px; }
+.review-row:last-child { border-bottom: none; }
+.review-row-label { color: var(--text-muted); flex-shrink: 0; }
+.review-row-val { color: var(--text-dark); font-weight: 500; text-align: right; }
+.review-services { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.review-tag { background: var(--green-mist); color: var(--green-dark); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 100px; }
+.btn-confirm { width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: var(--wa); color: #fff; font-size: 16px; font-weight: 700; font-family: var(--font-b); padding: 16px; border-radius: 100px; cursor: pointer; border: none; box-shadow: 0 8px 32px rgba(37,211,102,.3); transition: all .2s; margin-top: 8px; }
+.btn-confirm:hover { background: #1fb356; transform: translateY(-2px); }
+.confirm-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 10px; }
+
+/* Success state */
+.success-panel { display: none; text-align: center; padding: 40px 0; animation: fadeUp .5s ease both; }
+.success-icon { font-size: 64px; margin-bottom: 20px; }
+.success-title { font-family: var(--font-d); font-size: 32px; font-weight: 700; color: var(--text-dark); letter-spacing: -1px; margin-bottom: 12px; }
+.success-sub { font-size: 16px; color: var(--text-mid); line-height: 1.6; margin-bottom: 28px; max-width: 400px; margin-left: auto; margin-right: auto; }
+
+/* Sidebar */
+.book-sidebar { position: sticky; top: 88px; }
+.sidebar-card { background: var(--green-dark); border-radius: 24px; padding: 28px; margin-bottom: 16px; }
+.sidebar-title { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(200,240,224,.45); margin-bottom: 18px; }
+.sidebar-row { display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+.sidebar-row:last-child { border-bottom: none; }
+.sidebar-row span:first-child { color: rgba(200,240,224,.6); }
+.sidebar-row span:last-child { color: var(--green-light); font-weight: 600; }
+.sidebar-reassure { background: var(--off-white); border-radius: 20px; padding: 20px; }
+.sidebar-reassure-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(29,158,117,.08); }
+.sidebar-reassure-item:last-child { border-bottom: none; }
+.ra-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.ra-title { font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 2px; }
+.ra-desc { font-size: 12px; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .book-wrap { grid-template-columns: 1fr; padding: 90px 20px 60px; gap: 28px; }
+  .book-sidebar { position: static; }
+  .service-select-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: unset; }
+}
+@media (max-width: 540px) {
+  /* Shrink progress bar labels on small screens */
+  .prog-label { font-size: 11px; }
+  .prog-step { gap: 6px; }
+  .prog-line { margin: 0 6px; }
+  /* Time slots — stack on very small screens */
+  .time-slots { flex-direction: column; gap: 8px; }
+  .time-slot label { text-align: center; white-space: normal; }
+  /* Step nav */
+  .step-nav { flex-direction: column-reverse; }
+  .btn-next { width: 100%; text-align: center; justify-content: center; }
+  .btn-back { width: 100%; text-align: center; justify-content: center; }
+  /* Step head */
+  .step-head h2 { font-size: 24px; letter-spacing: -.5px; }
+  /* Service select */
+  .svc-option label { padding: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<nav id="navbar">
+  <a href="index.html" class="nav-logo">Fresh<span>Drop</span></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="about.html">About</a></li></ul>
+  <a href="book.html" class="nav-cta btn" style="background:var(--green-dark)"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Booking now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mobNav"><a href="index.html">Home</a><a href="services.html">Services</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="book.html" class="mob-cta">Book a pickup →</a></div>
+
+<!-- BOOKING FORM -->
+<div class="book-wrap">
+  <div class="book-main">
+
+    <!-- PROGRESS -->
+    <div class="progress-bar" id="progressBar">
+      <div class="prog-step active" id="prog-1"><div class="prog-num">1</div><div class="prog-label">Services</div></div>
+      <div class="prog-line" id="prog-line-1"></div>
+      <div class="prog-step" id="prog-2"><div class="prog-num">2</div><div class="prog-label">Your details</div></div>
+      <div class="prog-line" id="prog-line-2"></div>
+      <div class="prog-step" id="prog-3"><div class="prog-num">3</div><div class="prog-label">Review &amp; confirm</div></div>
+    </div>
+
+    <!-- STEP 1: SERVICES -->
+    <div class="step-panel active" id="step-1">
+      <div class="step-head">
+        <h2>What do you need <em>washed?</em></h2>
+        <p>Select all services that apply to your order.</p>
+      </div>
+      <div class="service-select-grid">
+        <div class="svc-option">
+          <input type="checkbox" id="svc-wf" value="Wash & Fold (from ₦800/kg)">
+          <label for="svc-wf"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">🧺</span><div><div class="svc-opt-name">Wash &amp; Fold</div><div class="svc-opt-price">From ₦800/kg</div></div></label>
+        </div>
+        <div class="svc-option">
+          <input type="checkbox" id="svc-dc" value="Dry Cleaning (from ₦2,500/item)">
+          <label for="svc-dc"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">👔</span><div><div class="svc-opt-name">Dry Cleaning</div><div class="svc-opt-price">From ₦2,500/item</div></div></label>
+        </div>
+        <div class="svc-option">
+          <input type="checkbox" id="svc-ir" value="Ironing Only (from ₦500/item)">
+          <label for="svc-ir"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">♨️</span><div><div class="svc-opt-name">Ironing Only</div><div class="svc-opt-price">From ₦500/item</div></div></label>
+        </div>
+        <div class="svc-option">
+          <input type="checkbox" id="svc-bd" value="Bedding & Duvet (from ₦3,000/set)">
+          <label for="svc-bd"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">🛏️</span><div><div class="svc-opt-name">Bedding &amp; Duvet</div><div class="svc-opt-price">From ₦3,000/set</div></div></label>
+        </div>
+        <div class="svc-option">
+          <input type="checkbox" id="svc-ct" value="Curtains (from ₦2,500/panel)">
+          <label for="svc-ct"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">🪟</span><div><div class="svc-opt-name">Curtains</div><div class="svc-opt-price">From ₦2,500/panel</div></div></label>
+        </div>
+        <div class="svc-option">
+          <input type="checkbox" id="svc-sh" value="Shoe Cleaning (from ₦1,500/pair)">
+          <label for="svc-sh"><div class="svc-check"><span class="svc-check-tick">✓</span></div><span class="svc-em">👟</span><div><div class="svc-opt-name">Shoe Cleaning</div><div class="svc-opt-price">From ₦1,500/pair</div></div></label>
+        </div>
+      </div>
+      <div id="svc-error" style="font-size:13px;color:#d63e1c;display:none;margin-bottom:12px">Please select at least one service.</div>
+      <div class="step-nav">
+        <button class="btn-next" id="next-1">Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DETAILS -->
+    <div class="step-panel" id="step-2">
+      <div class="step-head">
+        <h2>Your <em>details</em></h2>
+        <p>We'll use this to arrange your pickup and delivery.</p>
+      </div>
+      <div class="form-grid">
+        <div class="form-group" id="fg-name">
+          <label class="form-label" for="f-name">Full name <span>*</span></label>
+          <input class="form-input" id="f-name" type="text" placeholder="e.g. Emeka Okafor" autocomplete="name">
+          <span class="input-error">Please enter your name.</span>
+        </div>
+        <div class="form-group" id="fg-phone">
+          <label class="form-label" for="f-phone">WhatsApp number <span>*</span></label>
+          <input class="form-input" id="f-phone" type="tel" placeholder="e.g. 08012345678" autocomplete="tel">
+          <span class="input-error">Please enter a valid phone number.</span>
+        </div>
+        <div class="form-group full" id="fg-address">
+          <label class="form-label" for="f-address">Pickup address <span>*</span></label>
+          <input class="form-input" id="f-address" type="text" placeholder="e.g. 14 Admiralty Way, Lekki Phase 1">
+          <span class="input-note">Include street, area and any landmarks to help our rider find you.</span>
+          <span class="input-error">Please enter your address.</span>
+        </div>
+        <div class="form-group" id="fg-date">
+          <label class="form-label" for="f-date">Preferred pickup date <span>*</span></label>
+          <input class="form-input" id="f-date" type="date">
+          <span class="input-error">Please select a date.</span>
+        </div>
+        <div class="form-group" id="fg-time">
+          <label class="form-label">Preferred time <span>*</span></label>
+          <div class="time-slots">
+            <div class="time-slot"><input type="radio" name="timeslot" id="ts-morning" value="Morning (8am–12pm)"><label for="ts-morning">Morning (8–12)</label></div>
+            <div class="time-slot"><input type="radio" name="timeslot" id="ts-afternoon" value="Afternoon (12pm–4pm)"><label for="ts-afternoon">Afternoon (12–4)</label></div>
+            <div class="time-slot"><input type="radio" name="timeslot" id="ts-evening" value="Evening (4pm–8pm)"><label for="ts-evening">Evening (4–8)</label></div>
+          </div>
+          <span class="input-error" id="time-error">Please select a time slot.</span>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="f-notes">Special instructions <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <textarea class="form-textarea" id="f-notes" placeholder="e.g. Gate code is 1234. Please call on arrival. Allergic to strong fragrances."></textarea>
+        </div>
+        <div class="form-group" id="fg-promo">
+          <label class="form-label" for="f-promo">Promo code <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <input class="form-input" id="f-promo" type="text" placeholder="e.g. WELCOME10" style="text-transform:uppercase">
+          <span class="input-note">Have a referral or discount code? Enter it here.</span>
+        </div>
+        <div class="form-group" id="fg-referral">
+          <label class="form-label" for="f-referral">How did you hear about us? <span style="color:var(--text-muted);font-weight:400">(optional)</span></label>
+          <select class="form-select" id="f-referral">
+            <option value="">Select an option</option>
+            <option value="WhatsApp / friend referral">WhatsApp / friend referral</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Twitter / X">Twitter / X</option>
+            <option value="Google search">Google search</option>
+            <option value="Flyer / poster">Flyer / poster</option>
+            <option value="Walked past / word of mouth">Walked past / word of mouth</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="step-nav">
+        <button class="btn-back" id="back-2">← Back</button>
+        <button class="btn-next" id="next-2">Review order →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: REVIEW -->
+    <div class="step-panel" id="step-3">
+      <div class="step-head">
+        <h2>Review your <em>order</em></h2>
+        <p>Make sure everything looks right before we send your booking to WhatsApp.</p>
+      </div>
+      <div class="review-section">
+        <div class="review-section-title">Services requested</div>
+        <div class="review-services" id="review-services"></div>
+      </div>
+      <div class="review-section">
+        <div class="review-section-title">Pickup details</div>
+        <div class="review-row"><span class="review-row-label">Name</span><span class="review-row-val" id="r-name"></span></div>
+        <div class="review-row"><span class="review-row-label">WhatsApp</span><span class="review-row-val" id="r-phone"></span></div>
+        <div class="review-row"><span class="review-row-label">Address</span><span class="review-row-val" id="r-address"></span></div>
+        <div class="review-row"><span class="review-row-label">Date</span><span class="review-row-val" id="r-date"></span></div>
+        <div class="review-row"><span class="review-row-label">Time</span><span class="review-row-val" id="r-time"></span></div>
+        <div class="review-row" id="r-notes-row"><span class="review-row-label">Notes</span><span class="review-row-val" id="r-notes"></span></div>
+        <div class="review-row" id="r-promo-row"><span class="review-row-label">Promo code</span><span class="review-row-val" id="r-promo"></span></div>
+      </div>
+      <div class="review-section" style="background:var(--green-mist);border:1px solid rgba(29,158,117,.15)">
+        <div class="review-row" style="border:none;padding:0"><span style="font-size:14px;color:var(--text-mid);">🚚 Exact pricing will be confirmed on WhatsApp before we pick up. You only pay when your clothes are delivered.</span></div>
+      </div>
+      <button class="btn-confirm" id="btn-confirm">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>
+        Confirm &amp; open WhatsApp
+      </button>
+      <p class="confirm-note">This will open WhatsApp with your booking details pre-filled. Send the message to complete your booking.</p>
+      <div class="step-nav" style="margin-top:16px">
+        <button class="btn-back" id="back-3">← Edit details</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-panel" id="success-panel">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Booking sent!</div>
+      <p class="success-sub">Your booking details have been sent to WhatsApp. Our team will confirm your pickup time shortly. We usually reply within minutes.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="index.html" class="btn btn-dark">Back to home</a>
+        <a href="track.html" class="btn btn-outline">Track your order</a>
+        <a href="services.html" class="btn btn-outline">View services</a>
+      </div>
+    </div>
+
+  </div><!-- end book-main -->
+
+  <!-- SIDEBAR -->
+  <div class="book-sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-title">Why book with us</div>
+      <div class="sidebar-row"><span>Pickup</span><span>Free over ₦5,000</span></div>
+      <div class="sidebar-row"><span>Turnaround</span><span>24 hours</span></div>
+      <div class="sidebar-row"><span>Payment</span><span>On delivery</span></div>
+      <div class="sidebar-row"><span>Hours</span><span>Mon–Sat, 7–8pm</span></div>
+      <div class="sidebar-row"><span>Pricing</span><span>Confirmed before pickup</span></div>
+    </div>
+    <div class="sidebar-reassure">
+      <div class="sidebar-reassure-item">
+        <span class="ra-icon">🔒</span>
+        <div><div class="ra-title">Every item tagged &amp; tracked</div><div class="ra-desc">We count your clothes at pickup. Nothing gets lost.</div></div>
+      </div>
+      <div class="sidebar-reassure-item">
+        <span class="ra-icon">💬</span>
+        <div><div class="ra-title">Real humans respond</div><div class="ra-desc">We reply on WhatsApp within minutes. No bots.</div></div>
+      </div>
+      <div class="sidebar-reassure-item">
+        <span class="ra-icon">💳</span>
+        <div><div class="ra-title">Pay only on delivery</div><div class="ra-desc">Cash or transfer when your clothes arrive, fresh.</div></div>
+      </div>
+      <div class="sidebar-reassure-item">
+        <span class="ra-icon">❌</span>
+        <div><div class="ra-title">Cancel anytime</div><div class="ra-desc">No commitment. Cancel with a single WhatsApp message.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end book-wrap -->
+
+<footer>
+  <div class="footer-top">
+    <div><div class="f-logo">Fresh<span>Drop</span></div><p class="f-tag">Lagos's freshest laundry &amp; dry cleaning.</p><a href="https://wa.me/2349135575902" class="f-wa" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.6 5.6 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.49"/></svg>Chat on WhatsApp</a></div>
+    <div class="f-col"><div class="f-col-h">Services</div><ul><li><a href="services.html">Wash &amp; Fold</a></li><li><a href="services.html">Dry Cleaning</a></li><li><a href="services.html">Ironing</a></li><li><a href="services.html">Bedding</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Company</div><ul><li><a href="about.html">About us</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="book.html">Book pickup</a></li><li><a href="track.html">Track order</a></li><li><a href="track.html">Track order</a></li></ul></div>
+    <div class="f-col"><div class="f-col-h">Contact</div><ul><li><a href="https://wa.me/2349135575902" target="_blank">WhatsApp</a></li><li>Lagos, Nigeria</li><li>Mon–Sat, 7am–8pm</li></ul></div>
+  </div>
+  <div class="footer-bottom"><div class="f-copy">© 2025 FreshDrop. All rights reserved.</div><div class="f-copy">Made with care in Lagos 🇳🇬</div></div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').min = today;
+
+  let currentStep = 1;
+
+  function goTo(step) {
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step-' + step).classList.add('active');
+    // Progress
+    for (let i = 1; i <= 3; i++) {
+      const el = document.getElementById('prog-' + i);
+      el.classList.remove('active', 'done');
+      if (i < step) el.classList.add('done');
+      else if (i === step) el.classList.add('active');
+    }
+    for (let i = 1; i <= 2; i++) {
+      const line = document.getElementById('prog-line-' + i);
+      line.classList.toggle('done', i < step);
+    }
+    currentStep = step;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Step 1 → 2
+  document.getElementById('next-1').addEventListener('click', () => {
+    const checked = document.querySelectorAll('.svc-option input:checked');
+    if (checked.length === 0) {
+      document.getElementById('svc-error').style.display = 'block';
+      return;
+    }
+    document.getElementById('svc-error').style.display = 'none';
+    goTo(2);
+  });
+
+  // Step 2 back
+  document.getElementById('back-2').addEventListener('click', () => goTo(1));
+
+  // Step 2 → 3 with validation
+  document.getElementById('next-2').addEventListener('click', () => {
+    let valid = true;
+    const fields = [
+      { id: 'f-name', fg: 'fg-name', check: v => v.trim().length > 1 },
+      { id: 'f-phone', fg: 'fg-phone', check: v => /^[0-9+\s]{8,15}$/.test(v.trim()) },
+      { id: 'f-address', fg: 'fg-address', check: v => v.trim().length > 5 },
+      { id: 'f-date', fg: 'fg-date', check: v => v !== '' }
+    ];
+    fields.forEach(f => {
+      const el = document.getElementById(f.id);
+      const fg = document.getElementById(f.fg);
+      if (!f.check(el.value)) { fg.classList.add('error'); valid = false; }
+      else fg.classList.remove('error');
+    });
+    const timeSelected = document.querySelector('input[name="timeslot"]:checked');
+    document.getElementById('time-error').style.display = timeSelected ? 'none' : 'block';
+    if (!timeSelected) valid = false;
+    if (!valid) return;
+
+    // Populate review
+    const svcs = Array.from(document.querySelectorAll('.svc-option input:checked')).map(c => c.value);
+    const rSvcs = document.getElementById('review-services');
+    rSvcs.innerHTML = svcs.map(s => `<span class="review-tag">${s.split('(')[0].trim()}</span>`).join('');
+    document.getElementById('r-name').textContent = document.getElementById('f-name').value;
+    document.getElementById('r-phone').textContent = document.getElementById('f-phone').value;
+    document.getElementById('r-address').textContent = document.getElementById('f-address').value;
+    const dateVal = document.getElementById('f-date').value;
+    document.getElementById('r-date').textContent = dateVal ? new Date(dateVal + 'T12:00:00').toLocaleDateString('en-NG', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) : '';
+    document.getElementById('r-time').textContent = timeSelected.value;
+    const notes = document.getElementById('f-notes').value.trim();
+    const notesRow = document.getElementById('r-notes-row');
+    if (notes) { document.getElementById('r-notes').textContent = notes; notesRow.style.display = 'flex'; }
+    else { notesRow.style.display = 'none'; }
+    const promo = document.getElementById('f-promo').value.trim().toUpperCase();
+    const promoRow = document.getElementById('r-promo-row');
+    if (promo) { document.getElementById('r-promo').textContent = promo; promoRow.style.display = 'flex'; }
+    else { promoRow.style.display = 'none'; }
+    goTo(3);
+  });
+
+  // Step 3 back
+  document.getElementById('back-3').addEventListener('click', () => goTo(2));
+
+  // Confirm — build WhatsApp message & open
+  document.getElementById('btn-confirm').addEventListener('click', () => {
+    const svcs = Array.from(document.querySelectorAll('.svc-option input:checked')).map(c => c.value);
+    const name = document.getElementById('f-name').value;
+    const phone = document.getElementById('f-phone').value;
+    const address = document.getElementById('f-address').value;
+    const dateVal = document.getElementById('f-date').value;
+    const dateStr = dateVal ? new Date(dateVal + 'T12:00:00').toLocaleDateString('en-NG', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) : '';
+    const time = document.querySelector('input[name="timeslot"]:checked').value;
+    const notes = document.getElementById('f-notes').value.trim();
+    const promo = document.getElementById('f-promo').value.trim().toUpperCase();
+    const referral = document.getElementById('f-referral').value;
+
+    let msg = `Hi FreshDrop! 👋 I'd like to book a laundry pickup.\n\n`;
+    msg += `📋 *Services needed:*\n${svcs.map(s => '• ' + s).join('\n')}\n\n`;
+    msg += `👤 *Name:* ${name}\n`;
+    msg += `📱 *Phone:* ${phone}\n`;
+    msg += `📍 *Pickup address:* ${address}\n`;
+    msg += `📅 *Date:* ${dateStr}\n`;
+    msg += `⏰ *Time:* ${time}\n`;
+    if (notes) msg += `📝 *Notes:* ${notes}\n`;
+    if (promo) msg += `🏷️ *Promo code:* ${promo}\n`;
+    if (referral) msg += `💬 *Heard about us via:* ${referral}\n`;
+    msg += `\nPlease confirm my booking. Thank you!`;
+
+    const waUrl = `https://wa.me/2349135575902?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl, '_blank');
+
+    // Show success
+    document.getElementById('progressBar').style.display = 'none';
+    document.getElementById('step-3').classList.remove('active');
+    document.getElementById('success-panel').style.display = 'block';
+  });
+</script>
+</body>
+</html>

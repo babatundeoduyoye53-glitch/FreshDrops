@@ -1,0 +1,7 @@
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+og-image.svg
+og-image-export.html
+image-preview.html
