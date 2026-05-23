@@ -1,4 +1,4 @@
-User-agent: *
+﻿User-agent: *
 Allow: /
 
-Sitemap: https://freshdrop.ng/sitemap.xml
+Sitemap: https://vocal-granita-4b17d2.netlify.app/sitemap.xml

@@ -230,8 +230,6 @@ footer { background: var(--text-dark); padding: 64px 48px 32px; }
 
 /* ── IMAGE FALLBACKS — show brand gradient when image fails to load ── */
 .hero-img { background: linear-gradient(135deg, var(--green-pale) 0%, var(--green-mist) 100%); }
-.hero-img img { opacity: 0; transition: opacity .4s ease; }
-.hero-img img.loaded { opacity: 1; }
 .how-card { background: linear-gradient(145deg, var(--green-dark) 0%, var(--green-mid) 100%); }
 .fade-up { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
